@@ -6,6 +6,8 @@ import {
   Column,
 } from 'typeorm';
 
+import type { Relation } from 'typeorm';
+
 import { Order } from '../order/order.entity.js';
 import { Item } from '../items/items.entity.js';
 
@@ -16,11 +18,11 @@ export class OrderItem {
 
   @ManyToOne(() => Order, (order) => order.orderItems)
   @JoinColumn({ name: 'order_id' })
-  order: Order;
+  order: Relation<Order>;
 
   @ManyToOne(() => Item, (item) => item.orderItems)
   @JoinColumn({ name: 'item_id' })
-  item: Item;
+  item: Relation<Item>;
 
   @Column()
   quantity: number;

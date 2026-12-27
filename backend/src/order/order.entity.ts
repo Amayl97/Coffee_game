@@ -6,6 +6,7 @@ import {
   JoinColumn,
   OneToMany,
 } from 'typeorm';
+import type {Relation} from "typeorm"
 
 import { Cafe } from '../cafe/cafe.entity.js';
 import { OrderItem } from '../orderItem/orderItem.entity.js';
@@ -17,7 +18,7 @@ export class Order {
 
   @ManyToOne(() => Cafe, (cafe) => cafe.orders)
   @JoinColumn({ name: 'cafe_id' })
-  cafe: Cafe;
+  cafe: Relation<Cafe>;
 
   @Column({ length: 100 })
   order_name: string;

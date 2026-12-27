@@ -5,6 +5,7 @@ import {
   OneToOne,
   JoinColumn,
   OneToMany,
+  CreateDateColumn,
 } from 'typeorm';
 
 import { User } from '../user/user.entity.js';
@@ -24,4 +25,8 @@ export class Cafe {
 
   @OneToMany(() => Order, (order) => order.cafe)
   orders: Order[];
+
+  @CreateDateColumn()
+  created_at: Date;
+
 }
