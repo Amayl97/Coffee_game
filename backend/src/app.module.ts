@@ -4,6 +4,10 @@ import { AppService } from './app.service.js';
 import {ConfigModule, ConfigService} from '@nestjs/config';
 import { AuthModule } from './auth/auth.module.js';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { CafeModule } from './cafe/cafe.module.js';
+import { OrderModule } from './order/order.module.js';
+import { OrderItemModule } from './orderItem/orderItem.module.js';
+import { ItemsModule } from './items/items.module.js';
 
 @Module({
   imports: [
@@ -25,6 +29,11 @@ import { TypeOrmModule } from '@nestjs/typeorm';
     }),
    }),
     AuthModule,
+    CafeModule,
+    OrderModule,
+    OrderItemModule,
+    ItemsModule,
+    
   ],
   controllers: [AppController],
   providers: [AppService],
